@@ -8,52 +8,55 @@ let hamburgerSVG = document.querySelector(".hamburger svg");
 
 let underHamburger = document.querySelector(".undermenu");
 
-for(let i = 0; i < hamburgerPath.length; i++) {
-  hamburgerPath[i].style.fill = body.style.color;
-}
+// Only the old portfolio.html still has the hamburger menu
+if(hamburger) {
+  for(let i = 0; i < hamburgerPath.length; i++) {
+    hamburgerPath[i].style.fill = body.style.color;
+  }
 
-logo.style.color = body.style.color;
-
-/*logo.addEventListener("mouseenter", function () {
-  logo.style.color = "mediumpurple";
-})
-
-logo.addEventListener("mouseleave", function () {
   logo.style.color = body.style.color;
-})*/
 
-// HAMBURGER
+  /*logo.addEventListener("mouseenter", function () {
+    logo.style.color = "mediumpurple";
+  })
 
-hamburger.addEventListener("mouseenter", function () {
-  hamburgerSVG.classList.add("turnhorizontal");
-})
+  logo.addEventListener("mouseleave", function () {
+    logo.style.color = body.style.color;
+  })*/
 
-hamburger.addEventListener("mouseleave", function () {
-  if(!hamburger.classList.contains("active")) {
-    hamburgerSVG.classList.remove("turnhorizontal");
-  }
-})
+  // HAMBURGER
 
-hamburger.addEventListener("click", function () {
-  hamburger.classList.toggle("active");
-  navMenu.classList.toggle("active");
-  underHamburger.classList.toggle("active");
+  hamburger.addEventListener("mouseenter", function () {
+    hamburgerSVG.classList.add("turnhorizontal");
+  })
 
-  if(hamburger.classList.contains("active")) {
-    body.style.position = "fixed";
-  } else {
+  hamburger.addEventListener("mouseleave", function () {
+    if(!hamburger.classList.contains("active")) {
+      hamburgerSVG.classList.remove("turnhorizontal");
+    }
+  })
+
+  hamburger.addEventListener("click", function () {
+    hamburger.classList.toggle("active");
+    navMenu.classList.toggle("active");
+    underHamburger.classList.toggle("active");
+
+    if(hamburger.classList.contains("active")) {
+      body.style.position = "fixed";
+    } else {
+      body.style.position = "relative";
+    }
+  });
+
+  underHamburger.addEventListener("click", function () {
+    hamburger.classList.remove("active");
+    navMenu.classList.remove("active");
+    underHamburger.classList.remove("active");
+
     body.style.position = "relative";
-  }
-});
-
-underHamburger.addEventListener("click", function () {
-  hamburger.classList.remove("active");
-  navMenu.classList.remove("active");
-  underHamburger.classList.remove("active");
-
-  body.style.position = "relative";
-  hamburgerSVG.classList.remove("turnhorizontal");
-})
+    hamburgerSVG.classList.remove("turnhorizontal");
+  })
+}
 
 // APPEAR WITH SCROLL
 

@@ -1,6 +1,6 @@
 let workCover = document.querySelector(".workcover img");
-let workTitle = document.querySelector(".workinfo div h2");
-let workDescription = document.querySelector(".workinfo div p");
+let workTitle = document.querySelector(".workinfo h2");
+let workDescription = document.querySelector(".workinfo p");
 let workTools = document.querySelector(".workData div:first-child div:nth-child(2)");
 let workAreas  = document.querySelector(".workData div:nth-child(2) div:nth-child(2)");
 let workYear  = document.querySelector(".workData div:nth-child(3) div:nth-child(2)");
@@ -16,7 +16,21 @@ fetch('./works.json')
     .then(function (json) {
         //console.log(json);
 
-        createWorkDetail(json[sessionStorage.getItem("workId")]);
+        let project = new URLSearchParams(window.location.search).get("project");
+        let workObject = json.find(function (work) {
+            return work.link === project;
+        });
+
+        // Goes to the project list if the link has no project or a wrong one
+        if(!workObject) {
+            window.location.replace("index.html");
+            return;
+        }
+
+        createWorkDetail(workObject);
+
+        // Shows the images that are already on screen
+        window.dispatchEvent(new Event("scroll"));
     });
 
 function createWorkDetail(workObject) {
@@ -28,6 +42,8 @@ function createWorkDetail(workObject) {
     workTools.textContent = workObject.tools;
     workAreas.textContent = workObject.category
     workYear.textContent = workObject.year;
+
+    let videos = workObject.videos || [];
 
     for(let i = 0; i < workObject.images.length; i++) {
         let row1 = document.createElement("div");
@@ -72,7 +88,7 @@ function createWorkDetail(workObject) {
         workDetailBox.appendChild(midSpace);
     }
 
-    for(let i = 0; i < workObject.videos.length; i++) {
+    for(let i = 0; i < videos.length; i++) {
         let row3 = document.createElement("div");
         row3.classList.add("row");
 
@@ -85,7 +101,7 @@ function createWorkDetail(workObject) {
         workVid.setAttribute("width", "100%");
 
         let workVidSrc = document.createElement("source");
-        workVid.setAttribute("src", workObject.videos[i].src);
+        workVid.setAttribute("src", videos[i].src);
         workVid.setAttribute("type", "video/mp4");
 
 
@@ -101,10 +117,10 @@ function createWorkDetail(workObject) {
         subtitleColumn.classList.add("columns");
 
         let subtitle = document.createElement("h5");
-        subtitle.textContent = workObject.videos[i].title;
+        subtitle.textContent = videos[i].title;
 
         let subtitleDescription = document.createElement("span");
-        subtitleDescription.textContent = workObject.videos[i].description;
+        subtitleDescription.textContent = videos[i].description;
 
         let midSpace = document.createElement("div");
         midSpace.classList.add("row");
@@ -119,22 +135,3 @@ function createWorkDetail(workObject) {
         workDetailBox.appendChild(midSpace);
     }
 }
-
-let topButton = document.querySelector(".top-button");
-
-window.onscroll = function() {scrollFunction()};
-
-function scrollFunction() {
-    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-        topButton.style.display = "block";
-    } else {
-        topButton.style.display = "none";
-    }
-}
-
-function topFunction() {
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-}
-
-topButton.addEventListener("click", topFunction);

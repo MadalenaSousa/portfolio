@@ -9,26 +9,17 @@ fetch('./works.json')
 
         createWork(json);
 
-        for(let i = 0; i < json.length; i++) {
-            document.querySelectorAll(".work")[i].addEventListener("click", function () {
-                window.location = "work.html";
-                sessionStorage.setItem("workId", json[i].id);
-            })
-        }
+        // Shows the works that are already on screen
+        window.dispatchEvent(new Event("scroll"));
     });
 
 function createWork(json) {
     for(let i = 0; i < json.length; i++) {
-        let divBox = document.createElement("div");
+        let divBox = document.createElement("a");
+        divBox.setAttribute("href", "work.html?project=" + json[i].link);
         divBox.classList.add("work");
-
-        if(i === 0) {
-            divBox.classList.add("revealOnLoad");
-        } else if(i === 1) {
-            divBox.classList.add("revealOnLoad");
-        } else {
-            divBox.classList.add("reveal");
-        }
+        divBox.classList.add("reveal");
+        divBox.dataset.submenu = json[i].submenu;
 
         let workImg = document.createElement("img");
         workImg.setAttribute("src", json[i].cover);
@@ -40,11 +31,12 @@ function createWork(json) {
         title.textContent = json[i].title;
         title.style.fontWeight = "Bold";
 
-        let category = document.createElement("div");
-        category.textContent = json[i].category;
+        let tools = document.createElement("div");
+        tools.classList.add("work-tools");
+        tools.textContent = json[i].tools;
 
         workText.appendChild(title);
-        workText.appendChild(category);
+        workText.appendChild(tools);
 
         divBox.appendChild(workImg);
         divBox.appendChild(workText);

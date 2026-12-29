@@ -13,10 +13,6 @@
     –––––––––––––––––––––––––––––––––––––––––––––––––– -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- FONT
-    –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
     <!-- CSS
     –––––––––––––––––––––––––––––––––––––––––––––––––– -->
     <link rel="stylesheet" href="css/style.css">
@@ -24,85 +20,70 @@
     <!-- Favicon
     –––––––––––––––––––––––––––––––––––––––––––––––––– -->
     <link rel="icon" type="image/png" href="images/favicon.png">
-
-    <!-- Libraries
-    –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 </head>
 
-<body style="background-color: white">
-  <div class="container"> <!-- Begin Container -->
+<body style="background-color: white; color: black">
+  <div class="page page-detail"> <!-- Begin Page -->
       <header>
-          <nav class="navBar">
-              <a class="logo" href="index.html">
-                  <div><h3>madalena</h3></div>
-                  <div><h3>sousa</h3></div>
-              </a>
-              <div class="nav-menu">
-                  <div class="nav-content">
-                      <a class="nav-item" href="portfolio.html">
-                          <h2>my work</h2>
-                      </a>
-                      <a class="nav-item" href="about.html">
-                          <h2>about</h2>
-                      </a>
-                      <a class="nav-item" href="contact.html">
-                          <h2>let's talk</h2>
-                      </a>
-                  </div>
-              </div>
-              <div class="undermenu"></div>
-              <div class="hamburger">
-                  <svg viewBox="0 0 19 42" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M19 9C18.4545 8.98346 14.8843 9.08272 11.7438 11.2335C10.0909 14.3768 9.99174 17.4044 10.0083 18C10.0413 17.4706 9.92562 14.2114 8.27273 11.068C5.28099 8.75184 1.5124 8.98346 1 9C1.59504 9.01654 5.1157 8.5864 7.76033 6.93199C9.90909 3.7886 10.0083 0.545956 9.99174 0C9.95868 0.512868 10.405 3.7886 12.0579 6.76654C15.3636 8.75184 18.4711 9.03309 19 9Z"/>
-                      <path d="M18.8137 32.035C18.2661 32.0184 14.6818 32.1181 11.5289 34.2773C9.86947 37.4331 9.7699 40.4726 9.7865 41.0706C9.81968 40.5391 9.70353 37.267 8.04411 34.1112C5.04056 31.7859 1.25709 32.0184 0.742676 32.035C1.34007 32.0516 4.87462 31.6198 7.52969 29.9589C9.68693 26.8031 9.7865 23.5476 9.7699 22.9995C9.73671 23.5144 10.1848 26.8031 11.8442 29.7928C15.163 31.7859 18.2827 32.0683 18.8137 32.035Z"/>
-                  </svg>
-              </div>
+          <a class="name" href="index.html">madalena sousa</a>
+          <picture>
+              <source media="(max-width: 1000px)" srcset="images/star-big.svg">
+              <img class="star" src="images/star.svg" alt="">
+          </picture>
+          <nav class="menu">
+              <a class="menu-item active" href="index.html">work</a>
+              <a class="menu-item" href="about.html">about</a>
+              <a class="menu-item" href="contact.html">contact</a>
           </nav>
       </header>
 
-    <main>
-        <div class="space-mid"></div>
+      <main>
+          <div class="workside">
+              <div class="workinfo">
+                  <h2></h2>
+                  <p></p>
+              </div>
 
-        <div class="workcover revealOnLoad">
-            <img src="" alt="">
-        </div>
+              <div class="workData">
+                  <div>
+                      <div><h5>Made With</h5></div>
+                      <div></div>
+                  </div>
+                  <div>
+                      <div><h5>Areas</h5></div>
+                      <div></div>
+                  </div>
+                  <div>
+                      <div><h5>Year</h5></div>
+                      <div></div>
+                  </div>
+                  <a class="back" href="index.html"><img src="images/arrow-left.svg" alt="">Back to project list</a>
+              </div>
+          </div>
 
-        <div class="workinfo display-flex reveal">
-            <div>
-                <h2></h2>
-                <p></p>
-            </div>
-            <div class="workData">
-                <div>
-                    <div><h5>Made With</h5></div>
-                    <div></div>
-                </div>
-                <div>
-                    <div><h5>Areas</h5></div>
-                    <div></div>
-                </div>
-                <div>
-                    <div><h5>Year</h5></div>
-                    <div></div>
-                </div>
-            </div>
-        </div>
+          <div class="line"></div>
 
-        <div class="space-mid"></div>
+          <div class="workimages">
+              <div class="workcover revealOnLoad">
+                  <img src="" alt="">
+              </div>
 
-        <div class="workDetail"></div>
-        
-        <div class="space-large"></div>
+              <div class="workDetail"></div>
+          </div>
+      </main>
 
-    </main>
-  </div> <!-- End Container -->
+      <footer>
+          <picture>
+              <source media="(max-width: 1000px)" srcset="images/star-big.svg">
+              <img class="star" src="images/star.svg" alt="">
+          </picture>
+      </footer>
+  </div> <!-- End Page -->
 
-  <div class="top-button">
-      <h3>top</h3>
-  </div>
-
-  <script src="javascript/workdetail.js" type="module"></script>
+  <!-- Scripts
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <script src="javascript/main.js" type="module"></script>
+  <script src="javascript/workdetail.js" type="module"></script>
 
 <!-- End Document
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
